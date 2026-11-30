@@ -1,51 +1,162 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>منصة الألعاب المجانية</title>
+    <title>منصة زين للألعاب المجانية</title>
     <style>
-        body { font-family: sans-serif; background: #0f0f13; color: white; text-align: center; margin: 0; padding: 15px; }
-        h1 { color: #00e676; margin-bottom: 5px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; max-width: 800px; margin: 20px auto; }
-        .card { background: #1c1c24; border-radius: 14px; padding: 18px; border: 1px solid #2e2e3a; }
-        .badge { background: #ff9100; color: #000; font-size: 12px; font-weight: bold; padding: 3px 8px; border-radius: 6px; }
-        .btn { display: block; background: #2979ff; color: white; text-decoration: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; margin-top: 12px; }
+        body { font-family: sans-serif; background: #0b0c10; color: #fff; text-align: center; margin: 0; padding: 15px; }
+        header { background: linear-gradient(135deg, #1f2833, #0b0c10); padding: 20px; border-radius: 16px; border: 1px solid #45a29e; max-width: 800px; margin: 0 auto 20px; box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); }
+        h1 { color: #66fcf1; margin: 0 0 8px; font-size: 26px; }
+        .share-btn { background: #00c853; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .search-box { width: 90%; max-width: 400px; padding: 12px; border-radius: 25px; border: 1px solid #45a29e; background: #1f2833; color: #fff; font-size: 15px; margin-bottom: 15px; text-align: center; outline: none; }
+        .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .filter-btn { background: #1f2833; color: #66fcf1; border: 1px solid #45a29e; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .filter-btn.active { background: #66fcf1; color: #0b0c10; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; max-width: 800px; margin: 0 auto; }
+        .card { background: #1f2833; border-radius: 14px; padding: 18px; border: 1px solid #2e3b4e; transition: 0.3s; }
+        .card:hover { transform: translateY(-4px); border-color: #66fcf1; }
+        .badge { background: #ff9100; color: #000; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .btn { display: block; background: #2979ff; color: #fff; text-decoration: none; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 8px; margin-top: 12px; border: none; width: 100%; box-sizing: border-box; cursor: pointer; }
+        .btn-green { background: #00c853; }
+        #offline-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b0c10; z-index: 999; padding-top: 20px; }
+        canvas { background: #222; border: 2px solid #66fcf1; border-radius: 8px; display: block; margin: 10px auto; }
+        .ctrl-btn { background: #2979ff; color: #fff; border: none; width: 85px; height: 50px; font-size: 20px; border-radius: 8px; margin: 5px; user-select: none; }
+        footer { margin-top: 30px; color: #888; font-size: 13px; }
     </style>
 </head>
 <body>
-    <h1>منصة الألعاب المجانية</h1>
-    <p style="color:#aaa;">اضغط على أي لعبة للبدء فوراً بشاشة كاملة</p>
 
-    <div class="grid">
-        <div class="card">
+    <header>
+        <h1>منصة زين للألعاب</h1>
+        <p style="color:#c5c6c7; margin:0;">العب مجاناً وبشاشة كاملة بدون تحميل أو اشتراك</p>
+        <button class="share-btn" onclick="shareSite()">مشاركة رابط الموقع مع أصدقائك 🔗</button>
+    </header>
+
+    <input type="text" id="search" class="search-box" onkeyup="searchGames()" placeholder="ابحث عن لعبة هنا...">
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterGames('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterGames('offline', this)">بدون إنترنت</button>
+        <button class="filter-btn" onclick="filterGames('race', this)">سباق</button>
+        <button class="filter-btn" onclick="filterGames('puzzle', this)">ذكاء وألغاز</button>
+        <button class="filter-btn" onclick="filterGames('classic', this)">كلاسيكية</button>
+    </div>
+
+    <div class="grid" id="games-grid">
+        <div class="card" data-cat="offline race">
+            <span class="badge" style="background:#00e676;">بدون إنترنت</span>
+            <h2>تفادي السيارات السريعة</h2>
+            <p>تحكم بسيارتك وتفادَ العقبات (تعمل باللمس فوراً).</p>
+            <button class="btn btn-green" onclick="startOfflineCar()">العب الآن</button>
+        </div>
+
+        <div class="card" data-cat="race">
             <span class="badge">مشهورة</span>
             <h2>سباق الدراجات (Moto X3M)</h2>
             <p>أشهر لعبة دراجات نارية وحركات بهلوانية.</p>
             <a class="btn" href="https://gamedistribution.com" target="_blank">العب بشاشة كاملة</a>
         </div>
 
-        <div class="card">
+        <div class="card" data-cat="puzzle">
             <span class="badge">ألغاز</span>
             <h2>هيكستريس (Hextris)</h2>
             <p>لعبة الألوان والسرعة الشهيرة مفتوحة المصدر.</p>
             <a class="btn" href="https://hextris.io" target="_blank">العب بشاشة كاملة</a>
         </div>
 
-        <div class="card">
+        <div class="card" data-cat="puzzle">
             <span class="badge">ذكاء</span>
             <h2>لعبة 2048 الأصلية</h2>
-            <p>ادمج الأرقام للوصول إلى الرقم 2048.</p>
+            <p>ادمج الأرقام المتشابهة للوصول إلى الرقم 2048.</p>
             <a class="btn" href="https://play2048.co" target="_blank">العب بشاشة كاملة</a>
         </div>
 
-        <div class="card">
+        <div class="card" data-cat="classic">
             <span class="badge">كلاسيكية</span>
             <h2>فلابي بيرد (Flappy Bird)</h2>
             <p>تجاوز الأنابيب وحقق أعلى رقم قياسي.</p>
             <a class="btn" href="https://flappybird.io" target="_blank">العب بشاشة كاملة</a>
         </div>
+
+        <div class="card" data-cat="puzzle classic">
+            <span class="badge">تحدي العقل</span>
+            <h2>سودوكو (Sudoku)</h2>
+            <p>لعبة الأرقام والمنطق الكلاسيكية مجاناً.</p>
+            <a class="btn" href="https://sudoku.com" target="_blank">العب بشاشة كاملة</a>
+        </div>
     </div>
+
+    <div id="offline-modal">
+        <h3>النقاط: <span id="score">0</span></h3>
+        <canvas id="road" width="300" height="380"></canvas>
+        <div>
+            <button class="ctrl-btn" ontouchstart="moveCar(1)" onclick="moveCar(1)">يمين ➡</button>
+            <button class="ctrl-btn" ontouchstart="moveCar(-1)" onclick="moveCar(-1)">⬅ يسار</button>
+        </div>
+        <button class="btn" style="background:#ff1744; max-width:200px; margin:15px auto;" onclick="closeOffline()">خروج من اللعبة</button>
+    </div>
+
+    <footer>تصميم وتطوير: المطور زين © 2026</footer>
+
+    <script>
+        function shareSite() {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({ title: 'منصة زين للألعاب', text: 'جرّب هذه الألعاب المجانية الرائعة!', url: url });
+            } else {
+                navigator.clipboard.writeText(url);
+                alert('تم نسخ رابط الموقع! يمكنك لصقه وإرساله لأصدقائك الآن.');
+            }
+        }
+
+        function searchGames() {
+            let input = document.getElementById('search').value.toLowerCase();
+            let cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        function filterGames(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.card').forEach(card => {
+                if (cat === 'all' || card.getAttribute('data-cat').includes(cat)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        let carX = 130, running = false;
+        function moveCar(d) { carX = Math.max(10, Math.min(250, carX + d * 45)); }
+        function startOfflineCar() {
+            document.getElementById('offline-modal').style.display = 'block';
+            const c = document.getElementById('road'), ctx = c.getContext('2d');
+            let obsX = 100, obsY = -50, sc = 0;
+            running = true;
+            function loop() {
+                if (!running) return;
+                ctx.clearRect(0, 0, 300, 380);
+                ctx.fillStyle = '#00e676'; ctx.fillRect(carX, 310, 40, 60);
+                ctx.fillStyle = '#ff1744'; ctx.fillRect(obsX, obsY, 40, 60);
+                obsY += 5 + Math.floor(sc / 4);
+                if (obsY > 380) { obsY = -60; obsX = Math.random() * 250; sc++; document.getElementById('score').innerText = sc; }
+                if (obsY + 60 > 310 && obsY < 370 && obsX < carX + 40 && obsX + 40 > carX) {
+                    alert('انتهت اللعبة! نقاطك: ' + sc); closeOffline(); return;
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+        function closeOffline() {
+            running = false;
+            document.getElementById('offline-modal').style.display = 'none';
+        }
+    </script>
 </body>
 </html>
+
