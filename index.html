@@ -1,14 +1,114 @@
-span class="badge">تحدي العقل</span>
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>منصة زين للألعاب المجانية</title>
+    <style>
+        body { font-family: sans-serif; background: #0b0c10; color: #fff; text-align: center; margin: 0; padding: 15px; }
+        header { background: linear-gradient(135deg, #1f2833, #0b0c10); padding: 20px; border-radius: 16px; border: 1px solid #45a29e; max-width: 800px; margin: 0 auto 15px; box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); }
+        h1 { color: #66fcf1; margin: 0 0 8px; font-size: 26px; }
+        .share-btn { background: #00c853; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .ad-space { max-width: 800px; margin: 12px auto; min-height: 50px; background: #14181f; border: 1px dashed #2e3b4e; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
+        .search-box { width: 90%; max-width: 400px; padding: 12px; border-radius: 25px; border: 1px solid #45a29e; background: #1f2833; color: #fff; font-size: 15px; margin-bottom: 15px; text-align: center; outline: none; }
+        .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .filter-btn { background: #1f2833; color: #66fcf1; border: 1px solid #45a29e; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .filter-btn.active { background: #66fcf1; color: #0b0c10; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; max-width: 800px; margin: 0 auto; }
+        .card { background: #1f2833; border-radius: 14px; padding: 18px; border: 1px solid #2e3b4e; transition: 0.3s; }
+        .card:hover { transform: translateY(-4px); border-color: #66fcf1; }
+        .badge { background: #ff9100; color: #000; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .btn { display: block; background: #2979ff; color: #fff; text-decoration: none; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 8px; margin-top: 12px; border: none; width: 100%; box-sizing: border-box; cursor: pointer; text-align: center; }
+        .btn-green { background: #00c853; }
+        .btn-msg { background: #0084ff; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 12, 16, 0.96); z-index: 999; padding: 20px; box-sizing: border-box; overflow-y: auto; }
+        .info-box { background: #1f2833; max-width: 600px; margin: 30px auto; padding: 20px; border-radius: 14px; border: 1px solid #45a29e; text-align: right; line-height: 1.7; }
+        canvas { background: #222; border: 2px solid #66fcf1; border-radius: 8px; display: block; margin: 10px auto; }
+        .ctrl-btn { background: #2979ff; color: #fff; border: none; width: 80px; height: 48px; font-size: 20px; border-radius: 8px; margin: 4px; user-select: none; }
+        footer { margin-top: 35px; padding: 15px; border-top: 1px solid #1f2833; color: #888; font-size: 13px; }
+        footer a { color: #66fcf1; text-decoration: none; margin: 0 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>منصة زين للألعاب</h1>
+        <p style="color:#c5c6c7; margin:0;">العب مجاناً وبشاشة كاملة بدون تحميل أو اشتراك</p>
+        <button class="share-btn" onclick="shareSite()">مشاركة رابط الموقع مع أصدقائك 🔗</button>
+    </header>
+
+    <div class="ad-space" id="top-ad">مساحة إعلانية</div>
+
+    <input type="text" id="search" class="search-box" onkeyup="searchGames()" placeholder="ابحث عن لعبة هنا...">
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterGames('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterGames('offline', this)">بدون إنترنت</button>
+        <button class="filter-btn" onclick="filterGames('race', this)">سباق</button>
+        <button class="filter-btn" onclick="filterGames('puzzle', this)">ذكاء وألغاز</button>
+        <button class="filter-btn" onclick="filterGames('classic', this)">كلاسيكية</button>
+    </div>
+
+    <div class="grid" id="games-grid">
+        <div class="card" data-cat="offline race">
+            <span class="badge" style="background:#00e676;">بدون إنترنت</span>
+            <h2>1. تفادي السيارات</h2>
+            <p>تحكم بسيارتك وتفادَ العقبات بأقصى سرعة.</p>
+            <button class="btn btn-green" onclick="openGame('car')">العب الآن</button>
+        </div>
+
+        <div class="card" data-cat="offline classic">
+            <span class="badge" style="background:#00e676;">بدون إنترنت</span>
+            <h2>2. لعبة الثعبان</h2>
+            <p>اجمع النقاط وكبّر حجم الثعبان دون الاصطدام.</p>
+            <button class="btn btn-green" onclick="openGame('snake')">العب الآن</button>
+        </div>
+
+        <div class="card" data-cat="offline classic">
+            <span class="badge" style="background:#00e676;">بدون إنترنت</span>
+            <h2>3. تكسير الطوب</h2>
+            <p>حطّم جميع المكعبات الملونة بالكرة.</p>
+            <button class="btn btn-green" onclick="openGame('brick')">العب الآن</button>
+        </div>
+
+        <div class="card" data-cat="race">
+            <span class="badge">مشهورة</span>
+            <h2>سباق الدراجات (Moto X3M)</h2>
+            <p>أشهر لعبة دراجات نارية وحركات بهلوانية.</p>
+            <a class="btn" href="https://gamedistribution.com" target="_blank">العب بشاشة كاملة</a>
+        </div>
+
+        <div class="card" data-cat="puzzle">
+            <span class="badge">ألغاز</span>
+            <h2>هيكستريس (Hextris)</h2>
+            <p>لعبة الألوان والسرعة الشهيرة مفتوحة المصدر.</p>
+            <a class="btn" href="https://github.io" target="_blank">العب بشاشة كاملة</a>
+        </div>
+
+        <div class="card" data-cat="puzzle">
+            <span class="badge">ذكاء</span>
+            <h2>لعبة 2048 الأصلية</h2>
+            <p>ادمج الأرقام المتشابهة للوصول إلى الرقم 2048.</p>
+            <a class="btn" href="https://play2048.co" target="_blank">العب بشاشة كاملة</a>
+        </div>
+
+        <div class="card" data-cat="classic">
+            <span class="badge">كلاسيكية</span>
+            <h2>فلابي بيرد (Flappy Bird)</h2>
+            <p>تجاوز الأنابيب وحقق أعلى رقم قياسي.</p>
+            <a class="btn" href="https://flappybird.io" target="_blank">العب بشاشة كاملة</a>
+        </div>
+
+        <div class="card" data-cat="puzzle classic">
+            <span class="badge">تحدي العقل</span>
             <h2>سودوكو (Sudoku)</h2>
             <p>لعبة الأرقام والمنطق الكلاسيكية مجاناً.</p>
             <a class="btn" href="https://sudoku.com" target="_blank">العب بشاشة كاملة</a>
         </div>
     </div>
 
-    <!-- مساحة الإعلان السفلي: ضع كود الإعلان هنا لاحقاً -->
     <div class="ad-space" id="bottom-ad">مساحة إعلانية</div>
 
-    <!-- نوافذ الألعاب -->
     <div id="car-modal" class="modal">
         <h3>النقاط: <span id="car-score">0</span></h3>
         <canvas id="car-canvas" width="300" height="360"></canvas>
@@ -41,7 +141,6 @@ span class="badge">تحدي العقل</span>
         <button class="btn" style="background:#ff1744; max-width:200px; margin:12px auto;" onclick="closeAll()">خروج</button>
     </div>
 
-    <!-- نافذة سياسة الخصوصية -->
     <div id="privacy-modal" class="modal">
         <div class="info-box">
             <h2 style="color:#66fcf1;">سياسة الخصوصية (Privacy Policy)</h2>
@@ -51,10 +150,12 @@ span class="badge">تحدي العقل</span>
         </div>
     </div>
 
-    <!-- نافذة من نحن واتصل بنا -->
     <div id="about-modal" class="modal">
         <div class="info-box">
             <h2 style="color:#66fcf1;">من نحن واتصل بنا</h2>
             <p><strong>منصة زين للألعاب</strong> هي منصة ترفيهية مجانية تهدف لتوفير ألعاب متصفح ممتعة وسريعة تعمل على جميع الهواتف والحواسيب بدون تحميل.</p>
-            <p>للتواصل المباشر، الاقتراحات، أو الإبلاغ عن أي مشكلة في الألعاب، يمكنك مراسلتنا عبر:</p>
-            <ul>
+            <p>للتواصل المباشر، الاقتراحات، أو طلب إضافة ألعاب جديدة، راسل المطور مباشرة عبر فيسبوك ماسنجر:</p>
+            <a class="btn btn-msg" href="https://m.me/zien.mansour.2026" target="_blank">تواصل معنا عبر ماسنجر 💬</a>
+            <button class="btn" style="background:#ff1744;" onclick="closeAll()">إغلاق</button>
+        </div>
+    </div>
