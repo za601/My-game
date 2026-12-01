@@ -6,9 +6,10 @@
     <title>منصة زين للألعاب المجانية</title>
     <style>
         body { font-family: sans-serif; background: #0b0c10; color: #fff; text-align: center; margin: 0; padding: 15px; }
-        header { background: linear-gradient(135deg, #1f2833, #0b0c10); padding: 20px; border-radius: 16px; border: 1px solid #45a29e; max-width: 800px; margin: 0 auto 20px; box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); }
+        header { background: linear-gradient(135deg, #1f2833, #0b0c10); padding: 20px; border-radius: 16px; border: 1px solid #45a29e; max-width: 800px; margin: 0 auto 15px; box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); }
         h1 { color: #66fcf1; margin: 0 0 8px; font-size: 26px; }
         .share-btn { background: #00c853; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .ad-space { max-width: 800px; margin: 12px auto; min-height: 50px; background: #14181f; border: 1px dashed #2e3b4e; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
         .search-box { width: 90%; max-width: 400px; padding: 12px; border-radius: 25px; border: 1px solid #45a29e; background: #1f2833; color: #fff; font-size: 15px; margin-bottom: 15px; text-align: center; outline: none; }
         .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
         .filter-btn { background: #1f2833; color: #66fcf1; border: 1px solid #45a29e; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
@@ -19,10 +20,12 @@
         .badge { background: #ff9100; color: #000; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
         .btn { display: block; background: #2979ff; color: #fff; text-decoration: none; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 8px; margin-top: 12px; border: none; width: 100%; box-sizing: border-box; cursor: pointer; }
         .btn-green { background: #00c853; }
-        #offline-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b0c10; z-index: 999; padding-top: 20px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 12, 16, 0.96); z-index: 999; padding: 20px; box-sizing: border-box; overflow-y: auto; }
+        .info-box { background: #1f2833; max-width: 600px; margin: 30px auto; padding: 20px; border-radius: 14px; border: 1px solid #45a29e; text-align: right; line-height: 1.7; }
         canvas { background: #222; border: 2px solid #66fcf1; border-radius: 8px; display: block; margin: 10px auto; }
-        .ctrl-btn { background: #2979ff; color: #fff; border: none; width: 85px; height: 50px; font-size: 20px; border-radius: 8px; margin: 5px; user-select: none; }
-        footer { margin-top: 30px; color: #888; font-size: 13px; }
+        .ctrl-btn { background: #2979ff; color: #fff; border: none; width: 80px; height: 48px; font-size: 20px; border-radius: 8px; margin: 4px; user-select: none; }
+        footer { margin-top: 35px; padding: 15px; border-top: 1px solid #1f2833; color: #888; font-size: 13px; }
+        footer a { color: #66fcf1; text-decoration: none; margin: 0 10px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -32,6 +35,9 @@
         <p style="color:#c5c6c7; margin:0;">العب مجاناً وبشاشة كاملة بدون تحميل أو اشتراك</p>
         <button class="share-btn" onclick="shareSite()">مشاركة رابط الموقع مع أصدقائك 🔗</button>
     </header>
+
+    <!-- مساحة الإعلان العلوي: ضع كود الإعلان هنا لاحقاً -->
+    <div class="ad-space" id="top-ad">مساحة إعلانية</div>
 
     <input type="text" id="search" class="search-box" onkeyup="searchGames()" placeholder="ابحث عن لعبة هنا...">
 
@@ -46,9 +52,23 @@
     <div class="grid" id="games-grid">
         <div class="card" data-cat="offline race">
             <span class="badge" style="background:#00e676;">بدون إنترنت</span>
-            <h2>تفادي السيارات السريعة</h2>
-            <p>تحكم بسيارتك وتفادَ العقبات (تعمل باللمس فوراً).</p>
-            <button class="btn btn-green" onclick="startOfflineCar()">العب الآن</button>
+            <h2>1. تفادي السيارات</h2>
+            <p>تحكم بسيارتك وتفادَ العقبات بأقصى سرعة.</p>
+            <button class="btn btn-green" onclick="openGame('car')">العب الآن</button>
+        </div>
+
+        <div class="card" data-cat="offline classic">
+            <span class="badge" style="background:#00e676;">بدون إنترنت</span>
+            <h2>2. لعبة الثعبان</h2>
+            <p>اجمع النقاط وكبّر حجم الثعبان دون الاصطدام.</p>
+            <button class="btn btn-green" onclick="openGame('snake')">العب الآن</button>
+        </div>
+
+        <div class="card" data-cat="offline classic">
+            <span class="badge" style="background:#00e676;">بدون إنترنت</span>
+            <h2>3. تكسير الطوب</h2>
+            <p>حطّم جميع المكعبات الملونة بالكرة.</p>
+            <button class="btn btn-green" onclick="openGame('brick')">العب الآن</button>
         </div>
 
         <div class="card" data-cat="race">
@@ -87,75 +107,56 @@
         </div>
     </div>
 
-    <div id="offline-modal">
-        <h3>النقاط: <span id="score">0</span></h3>
-        <canvas id="road" width="300" height="380"></canvas>
+    <!-- مساحة الإعلان السفلي: ضع كود الإعلان هنا لاحقاً -->
+    <div class="ad-space" id="bottom-ad">مساحة إعلانية</div>
+
+    <!-- نوافذ الألعاب -->
+    <div id="car-modal" class="modal">
+        <h3>النقاط: <span id="car-score">0</span></h3>
+        <canvas id="car-canvas" width="300" height="360"></canvas>
         <div>
             <button class="ctrl-btn" ontouchstart="moveCar(1)" onclick="moveCar(1)">يمين ➡</button>
             <button class="ctrl-btn" ontouchstart="moveCar(-1)" onclick="moveCar(-1)">⬅ يسار</button>
         </div>
-        <button class="btn" style="background:#ff1744; max-width:200px; margin:15px auto;" onclick="closeOffline()">خروج من اللعبة</button>
+        <button class="btn" style="background:#ff1744; max-width:200px; margin:12px auto;" onclick="closeAll()">خروج</button>
     </div>
 
-    <footer>تصميم وتطوير: المطور زين © 2026</footer>
+    <div id="snake-modal" class="modal">
+        <h3>النقاط: <span id="snake-score">0</span></h3>
+        <canvas id="snake-canvas" width="300" height="300"></canvas>
+        <div><button class="ctrl-btn" ontouchstart="setDir(0,-1)" onclick="setDir(0,-1)">⬆</button></div>
+        <div>
+            <button class="ctrl-btn" ontouchstart="setDir(1,0)" onclick="setDir(1,0)">➡</button>
+            <button class="ctrl-btn" ontouchstart="setDir(0,1)" onclick="setDir(0,1)">⬇</button>
+            <button class="ctrl-btn" ontouchstart="setDir(-1,0)" onclick="setDir(-1,0)">⬅</button>
+        </div>
+        <button class="btn" style="background:#ff1744; max-width:200px; margin:12px auto;" onclick="closeAll()">خروج</button>
+    </div>
 
-    <script>
-        function shareSite() {
-            const url = window.location.href;
-            if (navigator.share) {
-                navigator.share({ title: 'منصة زين للألعاب', text: 'جرّب هذه الألعاب المجانية الرائعة!', url: url });
-            } else {
-                navigator.clipboard.writeText(url);
-                alert('تم نسخ رابط الموقع! يمكنك لصقه وإرساله لأصدقائك الآن.');
-            }
-        }
+    <div id="brick-modal" class="modal">
+        <h3>النقاط: <span id="brick-score">0</span></h3>
+        <canvas id="brick-canvas" width="300" height="350"></canvas>
+        <div>
+            <button class="ctrl-btn" ontouchstart="movePad(1)" onclick="movePad(1)">يمين ➡</button>
+            <button class="ctrl-btn" ontouchstart="movePad(-1)" onclick="movePad(-1)">⬅ يسار</button>
+        </div>
+        <button class="btn" style="background:#ff1744; max-width:200px; margin:12px auto;" onclick="closeAll()">خروج</button>
+    </div>
 
-        function searchGames() {
-            let input = document.getElementById('search').value.toLowerCase();
-            let cards = document.querySelectorAll('.card');
-            cards.forEach(card => {
-                let text = card.innerText.toLowerCase();
-                card.style.display = text.includes(input) ? 'block' : 'none';
-            });
-        }
+    <!-- نافذة سياسة الخصوصية -->
+    <div id="privacy-modal" class="modal">
+        <div class="info-box">
+            <h2 style="color:#66fcf1;">سياسة الخصوصية (Privacy Policy)</h2>
+            <p>نحن في <strong>منصة زين للألعاب</strong> نحترم خصوصية زوارنا. موقعنا يوفر ألعاب ويب مجانية دون الحاجة لإنشاء حساب أو جمع بيانات شخصية حساسة.</p>
+            <p>قد نستخدم شركات إعلانية خارجية لعرض الإعلانات عند زيارتك لموقعنا، وتستخدم هذه الشركات ملفات تعريف الارتباط (Cookies) لعرض إعلانات تناسب اهتماماتك.</p>
+            <button class="btn" style="background:#ff1744;" onclick="closeAll()">إغلاق</button>
+        </div>
+    </div>
 
-        function filterGames(cat, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('.card').forEach(card => {
-                if (cat === 'all' || card.getAttribute('data-cat').includes(cat)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        let carX = 130, running = false;
-        function moveCar(d) { carX = Math.max(10, Math.min(250, carX + d * 45)); }
-        function startOfflineCar() {
-            document.getElementById('offline-modal').style.display = 'block';
-            const c = document.getElementById('road'), ctx = c.getContext('2d');
-            let obsX = 100, obsY = -50, sc = 0;
-            running = true;
-            function loop() {
-                if (!running) return;
-                ctx.clearRect(0, 0, 300, 380);
-                ctx.fillStyle = '#00e676'; ctx.fillRect(carX, 310, 40, 60);
-                ctx.fillStyle = '#ff1744'; ctx.fillRect(obsX, obsY, 40, 60);
-                obsY += 5 + Math.floor(sc / 4);
-                if (obsY > 380) { obsY = -60; obsX = Math.random() * 250; sc++; document.getElementById('score').innerText = sc; }
-                if (obsY + 60 > 310 && obsY < 370 && obsX < carX + 40 && obsX + 40 > carX) {
-                    alert('انتهت اللعبة! نقاطك: ' + sc); closeOffline(); return;
-                }
-                requestAnimationFrame(loop);
-            }
-            loop();
-        }
-        function closeOffline() {
-            running = false;
-            document.getElementById('offline-modal').style.display = 'none';
-        }
-    </script>
-</body>
-</html>
+    <!-- نافذة من نحن واتصل بنا -->
+    <div id="about-modal" class="modal">
+        <div class="info-box">
+            <h2 style="color:#66fcf1;">من نحن واتصل بنا</h2>
+            <p><strong>منصة زين للألعاب</strong> هي منصة ترفيهية مجانية تهدف لتوفير ألعاب متصفح ممتعة وسريعة تعمل على جميع الهواتف والحواسيب بدون تحميل.</p>
+            <p>للتواصل المباشر، الاقتراحات، أو الإبلاغ عن أي مشكلة في الألعاب، يمكنك مراسلتنا عبر:</p>
+            <ul>
