@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
         header { background: linear-gradient(135deg, #1f2833, #0b0c10); padding: 20px; border-radius: 16px; border: 1px solid #45a29e; max-width: 800px; margin: 0 auto 15px; box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); }
         h1 { color: #66fcf1; margin: 0 0 8px; font-size: 26px; }
         .share-btn { background: #00c853; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
-        .ad-space { max-width: 800px; margin: 12px auto; min-height: 50px; background: #14181f; border: 1px dashed #2e3b4e; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
+        .ad-space { max-width: 800px; margin: 20px auto; min-height: 250px; background: #14181f; border: 1px solid #2e3b4e; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .search-box { width: 90%; max-width: 400px; padding: 12px; border-radius: 25px; border: 1px solid #45a29e; background: #1f2833; color: #fff; font-size: 15px; margin-bottom: 15px; text-align: center; outline: none; }
         .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
         .filter-btn { background: #1f2833; color: #66fcf1; border: 1px solid #45a29e; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
@@ -36,8 +36,6 @@
         <p style="color:#c5c6c7; margin:0;">العب مجاناً وبشاشة كاملة بدون تحميل أو اشتراك</p>
         <button class="share-btn" onclick="shareSite()">مشاركة رابط الموقع مع أصدقائك 🔗</button>
     </header>
-
-    <div class="ad-space" id="top-ad">مساحة إعلانية</div>
 
     <input type="text" id="search" class="search-box" onkeyup="searchGames()" placeholder="ابحث عن لعبة هنا...">
 
@@ -107,7 +105,19 @@
         </div>
     </div>
 
-    <div class="ad-space" id="bottom-ad">مساحة إعلانية</div>
+    <!-- كود إعلان Adsterra المدمج -->
+    <div class="ad-space" id="bottom-ad">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'dd43ee9c97376219fdaf5eb475d23104',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://bauval.org"></script>
+    </div>
 
     <div id="car-modal" class="modal">
         <h3>النقاط: <span id="car-score">0</span></h3>
@@ -153,9 +163,3 @@
     <div id="about-modal" class="modal">
         <div class="info-box">
             <h2 style="color:#66fcf1;">من نحن واتصل بنا</h2>
-            <p><strong>منصة زين للألعاب</strong> هي منصة ترفيهية مجانية تهدف لتوفير ألعاب متصفح ممتعة وسريعة تعمل على جميع الهواتف والحواسيب بدون تحميل.</p>
-            <p>للتواصل المباشر، الاقتراحات، أو طلب إضافة ألعاب جديدة، راسل المطور مباشرة عبر فيسبوك ماسنجر:</p>
-            <a class="btn btn-msg" href="https://m.me/zien.mansour.2026" target="_blank">تواصل معنا عبر ماسنجر 💬</a>
-            <button class="btn" style="background:#ff1744;" onclick="closeAll()">إغلاق</button>
-        </div>
-    </div>
